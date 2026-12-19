@@ -1,97 +1,97 @@
 # Crosshair A
 
-Ein Crosshair-Editor für Windows. Du baust dir dein Crosshair zusammen oder malst es Pixel für Pixel, und es liegt dann in der Mitte vom Bildschirm über deinem Spiel.
+A crosshair editor for Windows. Put a crosshair together from basic shapes or draw it pixel by pixel, and it sits in the middle of your screen on top of your game.
 
 ![Screenshot](docs/screenshot.png)
 
-Eine einzelne Exe, keine Installation, kein Account.
+It's a single exe. No installer, no account.
 
-## Benutzen
+## Usage
 
-1. `Crosshair.exe` starten. Beim ersten Start sind fünf Crosshairs zum Ausprobieren dabei.
-2. Links eins auswählen oder mit **+** ein neues anlegen.
-3. Rechts einstellen. Die Vorschau in der Mitte zeigt genau die Pixel, die später auf dem Bildschirm landen.
-4. Das Spiel auf **randloses Fenster** oder Fenstermodus stellen.
+1. Start `Crosshair.exe`. The first time you run it, you get five crosshairs to play around with.
+2. Pick one on the left, or hit **+** to make a new one.
+3. Change the settings on the right. The preview shows the exact pixels that end up on your screen.
+4. Set your game to **borderless windowed** or windowed mode.
 
-Das Fenster kannst du minimieren, das Crosshair bleibt da. Wenn du das Programm schließt, ist es weg.
+You can minimize the window and the crosshair stays. Close the program and it's gone.
 
-Mit **F8** blendest du das Crosshair ein und aus. Für eine andere Taste auf den F8-Knopf klicken und die neue drücken, auch Kombinationen wie Strg+F2 gehen. Wird die Taste rot angezeigt, benutzt sie schon ein anderes Programm.
+**F8** shows and hides the crosshair. To use a different key, click the F8 button and press the new one. Combinations like Ctrl+F2 work too. If the key shows up in red, another program is already using it.
 
-## Was man einstellen kann
+## Settings
 
-### Formen
+### Shapes
 
-- Innere und äußere Linien, jeweils mit Länge, Dicke und Abstand
-- Jede Seite einzeln an oder aus. Ohne die obere hast du ein T-Crosshair.
-- Punkt, eckig oder rund, auf Wunsch in einer eigenen Farbe
-- Kreis mit Radius und Dicke
-- Umrandung, damit man das Crosshair auch auf hellem Hintergrund sieht
-- Farbe, Deckkraft und Drehung
+- Inner and outer lines, each with length, thickness and gap
+- Every side can be switched off on its own. Turn off the top one and you have a T crosshair.
+- Center dot, square or round, with its own color if you want
+- Circle with radius and thickness
+- Outline, so you can still see the crosshair on bright backgrounds
+- Color, opacity and rotation
 
-### Zeichnen
+### Draw
 
-Ein Raster mit 31 x 31 Pixeln. Linke Maustaste malt, rechte radiert. Gespiegelt wird standardmäßig in beide Richtungen, du musst also nur ein Viertel zeichnen. Das lässt sich abschalten.
+A 31 x 31 pixel grid. Left mouse button draws, right one erases. Everything is mirrored in both directions by default, so you only have to draw a quarter of it. You can turn that off.
 
-**Aus Formen** übernimmt das, was du unter „Formen“ eingestellt hast, als Pixel. Was nicht ins Raster passt, wird abgeschnitten. Wenn dir das Ergebnis im Spiel zu klein ist, stell unter „Bild“ die Größe höher.
+**From shapes** copies whatever you set up under "Shapes" into the grid as pixels. Anything that doesn't fit gets cut off. If the result is too small in game, raise the size under "Image". **Clear** empties the grid.
 
-### Sonstiges
+### Everything else
 
-- **Position** verschiebt das Crosshair, falls die Mitte in deinem Spiel nicht die Mitte vom Monitor ist.
-- **Bei rechter Maustaste ausblenden** ist für Spiele, die beim Zielen ihr eigenes Visier haben.
-- **Monitor** legt fest, auf welchem Bildschirm das Crosshair erscheint.
-- Die farbigen Punkte über der Vorschau ändern nur den Hintergrund der Vorschau.
-- Das Mausrad über der Vorschau zoomt.
-- Doppelklick auf eine Zahl neben einem Regler, dann kannst du den Wert eintippen.
-- Strg+Z macht Änderungen rückgängig, solange du nicht zu einem anderen Crosshair wechselst. Gelöschte Crosshairs kommen damit nicht zurück.
+- **Position** moves the crosshair, in case the center of your game isn't the center of your monitor.
+- **Hide while holding right mouse button** does what it says. Made for games that have their own sight when you aim.
+- **Monitor** picks the screen the crosshair shows up on.
+- The colored dots above the preview only change the preview background.
+- Scroll over the preview to zoom.
+- Double-click the number next to a slider to type in a value.
+- Ctrl+Z undoes changes until you switch to another crosshair. It doesn't bring back deleted ones.
 
-Ob die Oberfläche hell oder dunkel ist, richtet sich nach Windows.
+Light or dark mode follows your Windows setting.
 
-## Crosshairs weitergeben
+## Sharing crosshairs
 
-Jedes Crosshair ist eine Textdatei im Ordner `crosshairs` neben der Exe, der Dateiname ist der Name in der Liste. Zum Weitergeben reicht es, die Datei zu verschicken. Der andere legt sie in seinen `crosshairs`-Ordner und startet das Programm neu.
+Every crosshair is a text file in the `crosshairs` folder next to the exe, and the file name is the name you see in the list. To share one, just send the file. The other person drops it into their own `crosshairs` folder and restarts the program.
 
-Die übrigen Einstellungen stehen in `settings.ini`. Weil alles neben der Exe gespeichert wird, sollte sie nicht in `C:\Programme` liegen, dort fehlen die Schreibrechte.
+Everything else is stored in `settings.ini`. Since it all gets saved next to the exe, don't put it in `C:\Program Files`, because the program can't write there.
 
-## Selbst kompilieren
+## Building it yourself
 
-Du brauchst Windows 10 oder 11 (64 Bit) und die [Visual Studio Build Tools](https://visualstudio.microsoft.com/de/downloads/) mit „Desktopentwicklung mit C++“. Ein normales Visual Studio mit C++ geht auch.
+You need 64-bit Windows 10 or 11 and the [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads/) with "Desktop development with C++". A regular Visual Studio install with C++ works as well.
 
-Dann `build.bat` doppelklicken. Den Compiler sucht sich das Skript selbst, die fertige Datei liegt danach in `dist\Crosshair.exe`.
+Then double-click `build.bat`. It finds the compiler on its own and puts the result in `dist\Crosshair.exe`.
 
-Läuft das Programm noch, bricht der Build ab, weil Windows die Exe nicht überschreiben lässt. Also vorher schließen.
+Close the program before you build. Windows won't let the exe be replaced while it's running, so the build stops.
 
-Wer das Skript aus einem anderen Skript aufruft, hängt `nopause` an, dann wartet es am Ende nicht auf einen Tastendruck:
+If you call the script from another script, add `nopause` so it doesn't wait for a key at the end:
 
 ```bat
 build.bat nopause
 ```
 
-ImGui 1.92.9 liegt in `src\imgui`, heruntergeladen werden muss nichts.
+ImGui 1.92.9 is included in `src\imgui`, so there's nothing else to download.
 
-### Aufbau
+### Source files
 
-| Datei | Inhalt |
+| File | What's in it |
 | --- | --- |
-| `src/main.cpp` | Fenster, Direct3D 11, Hauptschleife, Hotkey |
-| `src/ui.cpp` | komplette Oberfläche |
-| `src/app.cpp` | Crosshair-Liste, Einstellungen, Rückgängig |
-| `src/crosshair.cpp` | zeichnet das Crosshair, lädt und speichert die Dateien |
-| `src/overlay.cpp` | das durchsichtige Fenster über dem Spiel |
+| `src/main.cpp` | window, Direct3D 11, main loop, hotkey |
+| `src/ui.cpp` | the whole interface |
+| `src/app.cpp` | crosshair list, settings, undo |
+| `src/crosshair.cpp` | draws the crosshair, loads and saves the files |
+| `src/overlay.cpp` | the transparent window on top of the game |
 
-## Probleme
+## Problems
 
-**Im Spiel ist nichts zu sehen.**
-Meistens läuft das Spiel im exklusiven Vollbild. Auf randloses Fenster umstellen. Sonst prüfen, ob „Crosshair anzeigen“ an ist und der richtige Monitor ausgewählt ist.
+**I can't see anything in game.**
+Most of the time the game is running in exclusive fullscreen. Switch it to borderless windowed. If that's not it, check that "Show crosshair" is on and the right monitor is selected.
 
-**Das Crosshair verschwindet beim Rechtsklick.**
-Dann ist „Bei rechter Maustaste ausblenden“ an.
+**The crosshair disappears when I right-click.**
+"Hide while holding right mouse button" is turned on.
 
-**Es sitzt nicht genau in der Mitte.**
-Im Fenstermodus zählt die Mitte vom Monitor, nicht die vom Spielfenster. Entweder randlos spielen oder die Position anpassen.
+**It's not quite in the center.**
+The crosshair uses the center of the monitor, not the center of the game window. Play borderless or adjust the position.
 
-**Werde ich dafür gebannt?**
-Das Programm legt nur ein Fenster über den Bildschirm. Es liest keinen Spielspeicher und verändert keine Spieldateien. Manche Spiele verbieten Overlays aber trotzdem, also schau vorher in die Regeln. Versprechen kann ich da nichts.
+**Can I get banned for this?**
+All the program does is put a window on top of your screen. It doesn't read game memory or change any game files. Some games don't allow overlays at all though, so check the rules first. I can't promise you anything.
 
-## Verwendet
+## Credits
 
-[Dear ImGui](https://github.com/ocornut/imgui) von Omar Cornut, MIT-Lizenz. Der Lizenztext liegt in `src/imgui/LICENSE.txt`.
+[Dear ImGui](https://github.com/ocornut/imgui) by Omar Cornut, MIT license. The license text is in `src/imgui/LICENSE.txt`.
